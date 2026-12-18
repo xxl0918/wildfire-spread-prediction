@@ -1,0 +1,132 @@
+{
+    "features": [
+        "elevation",
+        "th",
+        "vs",
+        "tmmn",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "NDVI",
+        "population",
+        "erc",
+        "PrevFireMask"
+    ],
+    "target": "FireMask",
+    "normalization": {
+        "elevation": {
+            "lower": 0.0,
+            "upper": 3536.0,
+            "mean": 896.4425261283766,
+            "std": 842.1867290634129,
+            "invalid_percentage": 0.0,
+            "clipped_percentage": 0.12302542570014688
+        },
+        "th": {
+            "lower": 0.0,
+            "upper": 347.8345642089844,
+            "mean": 199.39475170490175,
+            "std": 71.1489989902353,
+            "invalid_percentage": 0.22874472177715466,
+            "clipped_percentage": 0.09999732085855374
+        },
+        "vs": {
+            "lower": 0.0,
+            "upper": 9.73679728508003,
+            "mean": 3.627020208175483,
+            "std": 1.3026270219312315,
+            "invalid_percentage": 0.0002901197092596301,
+            "clipped_percentage": 0.10000031619880273
+        },
+        "tmmn": {
+            "lower": 259.69069372558596,
+            "upper": 299.6326904296875,
+            "mean": 282.88255529814904,
+            "std": 7.211557119318564,
+            "invalid_percentage": 0.3640040718464183,
+            "clipped_percentage": 0.19999459191119714
+        },
+        "tmmx": {
+            "lower": 272.3846130371094,
+            "upper": 317.38818359375,
+            "mean": 298.8052039298347,
+            "std": 7.408224882916319,
+            "invalid_percentage": 0.3640464488826023,
+            "clipped_percentage": 0.19999304113141192
+        },
+        "sph": {
+            "lower": 0.0,
+            "upper": 0.019478965550661087,
+            "mean": 0.00652600100352475,
+            "std": 0.0037339773050996134,
+            "invalid_percentage": 0.00025100244508979234,
+            "clipped_percentage": 0.09999375752092411
+        },
+        "pr": {
+            "lower": 0.0,
+            "upper": 19.245195388793945,
+            "mean": 0.31901103065233516,
+            "std": 1.4396376591281352,
+            "invalid_percentage": 0.049458890884738635,
+            "clipped_percentage": 0.09999895798747363
+        },
+        "pdsi": {
+            "lower": -6.055873533248901,
+            "upper": 6.743183135986328,
+            "mean": -0.7730552934547954,
+            "std": 2.4374299020081827,
+            "invalid_percentage": 0.0,
+            "clipped_percentage": 0.19999842227034514
+        },
+        "NDVI": {
+            "lower": -3826.0,
+            "upper": 9282.0,
+            "mean": 5351.794150832976,
+            "std": 2179.28237383207,
+            "invalid_percentage": 0.0,
+            "clipped_percentage": 0.19965940598087323
+        },
+        "population": {
+            "lower": 0.0,
+            "upper": 2935.7548828125,
+            "mean": 29.35664193715057,
+            "std": 190.02557421835186,
+            "invalid_percentage": 0.0,
+            "clipped_percentage": 0.09999024676213367
+        },
+        "erc": {
+            "lower": 0.0,
+            "upper": 109.92605889129686,
+            "mean": 53.48369347477277,
+            "std": 25.071128871106797,
+            "invalid_percentage": 0.028656655776420323,
+            "clipped_percentage": 0.10000097495122065
+        }
+    },
+    "pos_weight": 90.01595545900618,
+    "clipping_percentiles": [
+        0.1,
+        99.9
+    ],
+    "cleaning_rules": {
+        "temperature_range": [
+            200,
+            350
+        ],
+        "wind_direction_range": [
+            0,
+            360
+        ],
+        "specific_humidity_range": [
+            0,
+            1
+        ],
+        "invalid_precipitation_threshold": -0.2,
+        "negative_precipitation": "clip_to_zero",
+        "negative_vs_population_erc": "invalid",
+        "missing_value_imputation": "training_mean",
+        "current_fire_unknown": -1,
+        "unknown_target": "masked"
+    }
+}

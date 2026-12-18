@@ -1,0 +1,12 @@
+FEATURES = ["elevation", "th", "vs", "tmmn", "tmmx", "sph", "pr", "pdsi", "NDVI", "population", "erc", "PrevFireMask"]
+TOP = ["elevation", "NDVI", "PrevFireMask"]
+MAX_EPOCHS = 30
+PATIENCE = 8
+LEARNING_RATE = 1e-3
+MIN_LEARNING_RATE = 1e-5
+WEIGHT_DECAY = 1e-2
+POS_WEIGHT = 3
+DICE_WEIGHT = 1.0
+TRAIN_BATCH = 32
+EVAL_BATCH = 64
+NUM_WORKERS = 0

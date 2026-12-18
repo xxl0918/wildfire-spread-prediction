@@ -1,0 +1,10 @@
+Model,Channels,AP,New-fire AP,New-fire F1
+Persistence,1,0.1072,0.0092,0.0
+Distance-to-fire,1,0.2059,0.1049,0.2126
+Simple CNN,12,0.2552354296603577,0.1363322942191179,0.21874091703700582
+Matched ResNet,3,0.2617,0.1517,0.2392
+Fire-only Dilated ResNet,1,0.3334,0.2496,0.3155
+Full Dilated ResNet,12,0.3392,0.2438,0.305
+Remove Bottom 3,9,0.348,0.2566,0.3143
+Top-2 + Fire,3,0.3448,0.2544,0.3213
+Three-seed Ensemble,3,0.3586,0.2675,0.3267

@@ -1,0 +1,497 @@
+{
+  "primary_model": "Top-2 + Fire",
+  "enhanced_model": "Three-seed Ensemble",
+  "primary_metric": "New-fire AP",
+  "primary_threshold_objective": "Best New-fire F1",
+  "secondary_threshold_objective": "Best New-fire F2",
+  "threshold_selection_split": "val",
+  "feature_order": [
+    "elevation",
+    "th",
+    "vs",
+    "tmmn",
+    "tmmx",
+    "sph",
+    "pr",
+    "pdsi",
+    "NDVI",
+    "population",
+    "erc",
+    "PrevFireMask"
+  ],
+  "evaluation_mask": "valid next-day target AND previous fire mask is known",
+  "new_fire_region": "previous fire mask equals zero",
+  "configurations": [
+    {
+      "Model": "Persistence",
+      "Experiment": "persistence",
+      "method": "persistence",
+      "seed": null,
+      "Channels": 1,
+      "retained_features": [
+        "PrevFireMask"
+      ],
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.5,
+        "Best New-fire F1": 0.5,
+        "Best New-fire F2": 0.5
+      },
+      "validation_AP": 0.05999417400527217,
+      "validation_new_fire_AP": 0.011316802785288974,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val"
+    },
+    {
+      "Model": "Distance-to-fire",
+      "Experiment": "distance_to_fire",
+      "method": "distance",
+      "seed": null,
+      "scale": 3.0,
+      "Channels": 1,
+      "retained_features": [
+        "PrevFireMask"
+      ],
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.624125063419342,
+        "Best New-fire F1": 0.51341712474823,
+        "Best New-fire F2": 0.3006373941898346
+      },
+      "validation_AP": 0.14320080214749611,
+      "validation_new_fire_AP": 0.09417381961993943,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val"
+    },
+    {
+      "Model": "Full Dilated ResNet",
+      "Experiment": "full_model",
+      "method": "dilated",
+      "seed": 42,
+      "Channels": 12,
+      "retained_features": [
+        "elevation",
+        "th",
+        "vs",
+        "tmmn",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "NDVI",
+        "population",
+        "erc",
+        "PrevFireMask"
+      ],
+      "removed_features": [],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_baseline_resnet/resnet_dil_12ch_seed42.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.06388243287801743,
+        "Best New-fire F1": 0.052160345017910004,
+        "Best New-fire F2": 0.0074705444276332855
+      },
+      "validation_AP": 0.30049673078506667,
+      "validation_new_fire_AP": 0.24959035780693617,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "5939adf76cdabe9ebbc2a0e97147e8a4a42b3b06166982af494f54c00d396fbc"
+    },
+    {
+      "Model": "Full Dilated ResNet",
+      "Experiment": "full_model",
+      "method": "dilated",
+      "seed": 43,
+      "Channels": 12,
+      "retained_features": [
+        "elevation",
+        "th",
+        "vs",
+        "tmmn",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "NDVI",
+        "population",
+        "erc",
+        "PrevFireMask"
+      ],
+      "removed_features": [],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/full_model_seed43.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.06593190878629684,
+        "Best New-fire F1": 0.025034397840499878,
+        "Best New-fire F2": 0.007745280396193266
+      },
+      "validation_AP": 0.2986836515901614,
+      "validation_new_fire_AP": 0.2450211004785183,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "59b523936926ba4854b025343c54f8a8e2b94475f0630e6302fe891ef35c40a2"
+    },
+    {
+      "Model": "Full Dilated ResNet",
+      "Experiment": "full_model",
+      "method": "dilated",
+      "seed": 44,
+      "Channels": 12,
+      "retained_features": [
+        "elevation",
+        "th",
+        "vs",
+        "tmmn",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "NDVI",
+        "population",
+        "erc",
+        "PrevFireMask"
+      ],
+      "removed_features": [],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/full_model_seed44.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.08011481910943985,
+        "Best New-fire F1": 0.03260054066777229,
+        "Best New-fire F2": 0.006674774456769228
+      },
+      "validation_AP": 0.30496627632360773,
+      "validation_new_fire_AP": 0.2527899685607141,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "388ce1608cf9895f7b5dcb276341a5ca0de2a24e90032e6efc1bca9244ff6c0b"
+    },
+    {
+      "Model": "Remove Bottom 3",
+      "Experiment": "selection_remove_bottom3",
+      "method": "dilated",
+      "seed": 42,
+      "Channels": 9,
+      "retained_features": [
+        "elevation",
+        "th",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "NDVI",
+        "population",
+        "PrevFireMask"
+      ],
+      "removed_features": [
+        "vs",
+        "erc",
+        "tmmn"
+      ],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_remove_bottom3_seed42.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.05470491200685501,
+        "Best New-fire F1": 0.03762681037187576,
+        "Best New-fire F2": 0.0090799480676651
+      },
+      "validation_AP": 0.3045836903136523,
+      "validation_new_fire_AP": 0.2575076933929709,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "b985bb60e771edc95813bd1ca310e053c1f128cb2872416fa8655cffb9c3c15d"
+    },
+    {
+      "Model": "Remove Bottom 3",
+      "Experiment": "selection_remove_bottom3",
+      "method": "dilated",
+      "seed": 43,
+      "Channels": 9,
+      "retained_features": [
+        "elevation",
+        "th",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "NDVI",
+        "population",
+        "PrevFireMask"
+      ],
+      "removed_features": [
+        "vs",
+        "erc",
+        "tmmn"
+      ],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_remove_bottom3_seed43.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.24001044034957886,
+        "Best New-fire F1": 0.05722877010703087,
+        "Best New-fire F2": 0.01046047918498516
+      },
+      "validation_AP": 0.2911575263052079,
+      "validation_new_fire_AP": 0.24107520332717436,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "1cf5c0836f36972ae06bc943c1ea832967e33c7fcce77fb22494ea15adb1b4b3"
+    },
+    {
+      "Model": "Remove Bottom 3",
+      "Experiment": "selection_remove_bottom3",
+      "method": "dilated",
+      "seed": 44,
+      "Channels": 9,
+      "retained_features": [
+        "elevation",
+        "th",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "NDVI",
+        "population",
+        "PrevFireMask"
+      ],
+      "removed_features": [
+        "vs",
+        "erc",
+        "tmmn"
+      ],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_remove_bottom3_seed44.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.09849327802658081,
+        "Best New-fire F1": 0.03830786421895027,
+        "Best New-fire F2": 0.010097519494593143
+      },
+      "validation_AP": 0.29319656812681943,
+      "validation_new_fire_AP": 0.2536542541634007,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "1bfb4a617883ad2fe949b6a5cea5036a4347bfbcfd2f0b4f8c18eea5e5a46e74"
+    },
+    {
+      "Model": "Top-2 + Fire",
+      "Experiment": "selection_top2_fire",
+      "method": "dilated",
+      "seed": 42,
+      "Channels": 3,
+      "retained_features": [
+        "elevation",
+        "NDVI",
+        "PrevFireMask"
+      ],
+      "removed_features": [
+        "th",
+        "vs",
+        "tmmn",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "population",
+        "erc"
+      ],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_top2_fire_seed42.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.17901650071144104,
+        "Best New-fire F1": 0.08762313425540924,
+        "Best New-fire F2": 0.010663753375411034
+      },
+      "validation_AP": 0.29781035977746767,
+      "validation_new_fire_AP": 0.2513012107843287,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "cb4f8e2b956f27e2842cd30232d9c4553143e17197a34872b06a9fc3117cf876"
+    },
+    {
+      "Model": "Top-2 + Fire",
+      "Experiment": "selection_top2_fire",
+      "method": "dilated",
+      "seed": 43,
+      "Channels": 3,
+      "retained_features": [
+        "elevation",
+        "NDVI",
+        "PrevFireMask"
+      ],
+      "removed_features": [
+        "th",
+        "vs",
+        "tmmn",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "population",
+        "erc"
+      ],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_top2_fire_seed43.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.2681373357772827,
+        "Best New-fire F1": 0.12050780653953552,
+        "Best New-fire F2": 0.009801242500543594
+      },
+      "validation_AP": 0.2938595142951384,
+      "validation_new_fire_AP": 0.24697980657245058,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "a47441795b38a45f8833ccbee9219cdc8002d09fecb9254e896053d5fc094413"
+    },
+    {
+      "Model": "Top-2 + Fire",
+      "Experiment": "selection_top2_fire",
+      "method": "dilated",
+      "seed": 44,
+      "Channels": 3,
+      "retained_features": [
+        "elevation",
+        "NDVI",
+        "PrevFireMask"
+      ],
+      "removed_features": [
+        "th",
+        "vs",
+        "tmmn",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "population",
+        "erc"
+      ],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_top2_fire_seed44.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.16461575031280518,
+        "Best New-fire F1": 0.09006618708372116,
+        "Best New-fire F2": 0.010071205906569958
+      },
+      "validation_AP": 0.3017564391053451,
+      "validation_new_fire_AP": 0.2561931314933952,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "a246d7ca5739560254114d5ff0ee434a22b486bd374cf80de06a2ecb9206fa32"
+    },
+    {
+      "Model": "Fire-only Dilated ResNet",
+      "Experiment": "selection_fire_only",
+      "method": "dilated",
+      "seed": 42,
+      "Channels": 1,
+      "retained_features": [
+        "PrevFireMask"
+      ],
+      "removed_features": [
+        "elevation",
+        "th",
+        "vs",
+        "tmmn",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "NDVI",
+        "population",
+        "erc"
+      ],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_fire_only_seed42.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.2373047173023224,
+        "Best New-fire F1": 0.10417918860912323,
+        "Best New-fire F2": 0.014700367115437984
+      },
+      "validation_AP": 0.27309568233775544,
+      "validation_new_fire_AP": 0.23295763174667922,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "99fac3612468c59b21d222806cc076af1d31cd6b13bd286840e15ed8ae5a9217"
+    },
+    {
+      "Model": "Matched ResNet",
+      "Experiment": "matched_resnet_top2_fire",
+      "method": "matched",
+      "seed": 42,
+      "Channels": 3,
+      "retained_features": [
+        "elevation",
+        "NDVI",
+        "PrevFireMask"
+      ],
+      "removed_features": [
+        "th",
+        "vs",
+        "tmmn",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "population",
+        "erc"
+      ],
+      "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/matched_resnet_top2_fire_seed42.pt",
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.09090773016214371,
+        "Best New-fire F1": 0.04328279197216034,
+        "Best New-fire F2": 0.01088098343461752
+      },
+      "validation_AP": 0.20727065053961535,
+      "validation_new_fire_AP": 0.14606018284896188,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": "f431642f4d79ab9ba02461a989b656cf0867fb47202db3518f3f7d58366c23a6"
+    },
+    {
+      "Model": "Three-seed Ensemble",
+      "Experiment": "three_seed_ensemble",
+      "method": "ensemble",
+      "seed": null,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "Channels": 3,
+      "retained_features": [
+        "elevation",
+        "NDVI",
+        "PrevFireMask"
+      ],
+      "removed_features": [
+        "th",
+        "vs",
+        "tmmn",
+        "tmmx",
+        "sph",
+        "pr",
+        "pdsi",
+        "population",
+        "erc"
+      ],
+      "checkpoints": {
+        "42": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_top2_fire_seed42.pt",
+        "43": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_top2_fire_seed43.pt",
+        "44": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_top2_fire_seed44.pt"
+      },
+      "thresholds": {
+        "Default": 0.5,
+        "Best Overall F1": 0.30394708551466465,
+        "Best New-fire F1": 0.19625982828438282,
+        "Best New-fire F2": 0.012266588707764944
+      },
+      "validation_AP": 0.3077572863711292,
+      "validation_new_fire_AP": 0.26190961858926975,
+      "primary_objective": "Best New-fire F1",
+      "threshold_selection_split": "val",
+      "checkpoint_sha256": {
+        "42": "cb4f8e2b956f27e2842cd30232d9c4553143e17197a34872b06a9fc3117cf876",
+        "43": "a47441795b38a45f8833ccbee9219cdc8002d09fecb9254e896053d5fc094413",
+        "44": "a246d7ca5739560254114d5ff0ee434a22b486bd374cf80de06a2ecb9206fa32"
+      }
+    }
+  ]
+}

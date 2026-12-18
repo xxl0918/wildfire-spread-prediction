@@ -1,0 +1,31 @@
+{
+  "Model": "Simple CNN",
+  "Experiment": "simple_cnn",
+  "method": "cnn",
+  "Channels": 12,
+  "Parameters": 59009,
+  "checkpoint": "/content/drive/MyDrive/fire_prediction_project/checkpoints/cnn_pw20.pt",
+  "retained_features": [
+    "elevation",
+    "th",
+    "vs",
+    "tmmn",
+    "tmmx",
+    "sph",
+    "pr",
+    "pdsi",
+    "NDVI",
+    "population",
+    "erc",
+    "PrevFireMask"
+  ],
+  "removed_features": [],
+  "thresholds": {
+    "Default": 0.5,
+    "Best Overall F1": 0.7271445393562317,
+    "Best New-fire F1": 0.501011073589325
+  },
+  "validation_AP": 0.19189391820518337,
+  "validation_new_fire_AP": 0.1293613156493919,
+  "threshold_selection_split": "val"
+}

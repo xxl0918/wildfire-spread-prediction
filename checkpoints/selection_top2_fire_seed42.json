@@ -1,0 +1,55 @@
+{
+  "run": "selection_top2_fire",
+  "seed": 42,
+  "removed": [
+    "th",
+    "vs",
+    "tmmn",
+    "tmmx",
+    "sph",
+    "pr",
+    "pdsi",
+    "population",
+    "erc"
+  ],
+  "manifest": {
+    "type": "12ch_raw_leave_one_out_retrain",
+    "removed": [
+      "th",
+      "vs",
+      "tmmn",
+      "tmmx",
+      "sph",
+      "pr",
+      "pdsi",
+      "population",
+      "erc"
+    ],
+    "remaining_features": [
+      "elevation",
+      "NDVI",
+      "PrevFireMask"
+    ],
+    "base_seed": 42,
+    "model": "ResNetDil_c48_7blocks",
+    "pos_weight": 3,
+    "dice": 1.0,
+    "epochs": 30,
+    "patience": 8,
+    "lr": 0.001,
+    "min_lr": 1e-05,
+    "weight_decay": 0.01,
+    "train_batch": 32,
+    "eval_batch": 64,
+    "augmentation": "baseline8_2_directional_flips",
+    "preprocessing": "4eeeb8f27605",
+    "selection_metric": "validation_overall_AP",
+    "reference": "resnet_dil_12ch_seed42"
+  },
+  "checkpoint": "/content/drive/MyDrive/fire_prediction_project/runs_feature_ablation_12ch/selection_top2_fire_seed42.pt",
+  "Parameters": 293713,
+  "training_seconds": 1378.0582270980012,
+  "epoch": 10,
+  "AP": 0.29781035977746767,
+  "New-fire AP": 0.2513012107843287
+}

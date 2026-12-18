@@ -1,0 +1,25 @@
+# Large datasets
+data/processed/
+data/raw/
+*.npy
+*.zarr/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+.env
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+.idea/
+
+# macOS files
+.DS_Store
